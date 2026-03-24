@@ -1,0 +1,218 @@
+/* 變數定義，方便統一調整配色 */
+:root {
+    --bg-color: #0d0a1f;
+    --text-color: #e0d8f0;
+    --accent-color: #a374ff;
+    --card-bg: rgba(30, 20, 50, 0.75);
+    --border-color: rgba(163, 116, 255, 0.3);
+    --result-color: #ffdf73;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Serif TC', serif; /* 使用帶來神祕感的明體 */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    /* 建立漸層星空背景感 */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(163, 116, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(100, 200, 255, 0.1) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(163, 116, 255, 0.15);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(163, 116, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #bfa9e6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 動畫特效 --- */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 15px rgba(163, 116, 255, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(163, 116, 255, 0.8); }
+    100% { transform: scale(1); box-shadow: 0 0 15px rgba(163, 116, 255, 0.5); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 按鈕樣式 --- */
+.mystic-btn {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 50px;
+    padding: 15px 40px;
+    color: white;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mystic-btn:hover {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    transform: scale(1.05);
+}
+
+.mystic-btn.outline {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    animation: none; /* 移除呼吸燈動畫 */
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+.mystic-btn.outline:hover {
+    background: rgba(163, 116, 255, 0.15);
+    box-shadow: 0 0 15px rgba(163, 116, 255, 0.4);
+    color: white;
+}
+
+/* --- 載入區塊 (水晶球) --- */
+#loading {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.crystal-ball {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    /* 製作一顆立體感的水晶球 */
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(163, 116, 255, 0.6) 40%, rgba(50, 20, 100, 0.95) 80%);
+    box-shadow: 0 0 20px rgba(163, 116, 255, 0.6), inset 0 0 20px rgba(255,255,255,0.6);
+    margin-bottom: 25px;
+    animation: float 2.5s ease-in-out infinite;
+    position: relative;
+}
+
+#loading p {
+    color: var(--accent-color);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* --- 結果區塊 --- */
+#result-area {
+    animation: fadeIn 0.8s ease-out;
+}
+
+#result-type {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    color: var(--result-color);
+    text-shadow: 0 0 15px rgba(255, 223, 115, 0.6);
+    border-bottom: 1px solid rgba(255, 223, 115, 0.3);
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+.aspects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* 螢幕大於 400px 時排兩排 */
+@media (min-width: 400px) {
+    .aspects {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.aspect {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.aspect .icon {
+    font-size: 1.2rem;
+    margin-right: 6px;
+}
+
+.aspect .label {
+    color: var(--accent-color);
+    font-weight: bold;
+    min-width: 45px;
+}
+
+.summary {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.closing {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #ff9ee0;
+    margin-bottom: 25px;
+}
+
+footer {
+    margin-top: 35px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}

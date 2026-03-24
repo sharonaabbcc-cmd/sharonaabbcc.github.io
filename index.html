@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神祕星象占卜</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts 引入優雅的中文字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 神祕星象占卜 🔮</h1>
+            <p id="subtitle">閉上雙眼，在心中默念你的問題，<br>然後點擊下方的按鈕，揭曉你的專屬運勢。</p>
+        </header>
+
+        <main>
+            <!-- 互動區塊 -->
+            <div id="interaction-area">
+                <button id="draw-btn" class="mystic-btn">
+                    <span class="btn-text">進行占卜</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+                
+                <!-- 載入動畫 (占卜中) -->
+                <div id="loading" class="hidden">
+                    <div class="crystal-ball"></div>
+                    <p>正在感應星星的指引...</p>
+                </div>
+            </div>
+
+            <!-- 結果區塊 -->
+            <div id="result-area" class="hidden">
+                <h2 id="result-type"></h2>
+                
+                <div class="aspects">
+                    <div class="aspect"><span class="icon">💼</span><span class="label">工作：</span><span id="res-work"></span></div>
+                    <div class="aspect"><span class="icon">📚</span><span class="label">學業：</span><span id="res-study"></span></div>
+                    <div class="aspect"><span class="icon">❤️</span><span class="label">愛情：</span><span id="res-love"></span></div>
+                    <div class="aspect"><span class="icon">💰</span><span class="label">金錢：</span><span id="res-money"></span></div>
+                </div>
+                
+                <div class="summary">
+                    <p id="result-desc"></p>
+                </div>
+                <div class="closing">
+                    <p id="result-closing"></p>
+                </div>
+                
+                <button id="retry-btn" class="mystic-btn outline">再占卜一次 🔄</button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 神祕星象占卜. 僅供娛樂 ✨</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
